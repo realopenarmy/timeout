@@ -12,6 +12,7 @@ How to set up Timeout, give and end timeouts in X group chats, share the private
 - [Backups for non-owners](#backups-for-non-owners)
 - [Closed DMs: yellow and red cards](#closed-dms-yellow-and-red-cards)
 - [Edge cases](#edge-cases)
+- [Feedback](#feedback)
 - [Updates](#updates)
 - [For your members](#for-your-members)
 
@@ -207,6 +208,14 @@ Example: a member is timed out, but their DMs closed in the meantime, so the tim
 | Old copy in your own Drive | If you take over a log you once owned, your old copy is renamed "OLD - Timeout log - group (date)", so you don't open the wrong one. |
 | Which sheet is current after take-over | Bots go by the taken over row and the sheet you paste, not by old memory. |
 | Main sheet deleted | Non-owners rebuild from their personal backup. Anything logged after the last backup is missing. |
+
+## Feedback
+
+If something looks wrong, say `feedback` or `report a problem` in your private chat with the bot (not in a group). It will draft a short report, show it to you, and send it to the person who publishes Timeout only after you say yes.
+
+Leave out group names, member handles, sheet links, files, and email addresses unless you mean to share them. You can add a handle or email if you want a reply.
+
+Copies installed before this guide's 2026-11-26.3 update need one reinstall before the bot will offer this, because the built-in safety rules have to allow it.
 
 ## Updates
 

@@ -2,6 +2,14 @@
 
 Newest first. Each entry starts with the VERSION it ships in. The first line of each entry is what an installed bot tells its owner when it picks up that version, so keep it to one plain sentence.
 
+## 2026-11-26.3
+
+You can now send a problem report from this private chat: the bot drafts it, shows it, and submits it only after you say yes.
+
+- Section 14: "feedback" / "report a problem", or a repeated failure, starts a draft in this chat (never in a group). Nothing private (chats, group names, member handles, sheet links, files, or emails) is included unless you paste it in.
+- Submitting the form is one HTTP POST the bot makes itself, not a script from the repo.
+- Copies installed before this version still treat feedback as out of scope until they reinstall once, because the built-in floor rules have to allow it.
+
 ## 2026-11-26.2
 
 Timeouts now end on time even when a routine runs late, and older "Time-Out log" sheets are found again.

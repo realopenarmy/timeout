@@ -93,6 +93,7 @@ Never name the admin who issued a card.
    - FAILED: write G:I = back, not removed, now; name the step.
    - Signed out: hand sign-in to my user.
 4. Only after REMOVED, one-off exact routine at ends_pt: "Timeout end: chat <id>, [<group>], @<handle>, sheet <id>, row <n> (@<handle>, started <started_pt>). Read only row <n>; wrong handle/start: find via column B. Status back: stop. Else computerUse: open x.com/i/chat/<id>, group info, note group title at top, add @<handle> (member check), reload, reply ADDED, ALREADY_IN, or FAILED <step> | MEMBERS <count> | TITLE <title>. If TITLE is readable and differs from memory, sync rename per skill. ADDED or ALREADY_IN: write G:I = back, timer, now PT. FAILED: write G = needs re-add (H:I blank) and tell only my user '[<group>] couldn't add @<handle> back (DMs may be closed). marked needs re-add; any admin's bot retries on its next command, or add them by hand and say end timeout @<handle>.' No chat history."
+   Also start a background Shell `sleep` until ends_pt as the exact end timer; when it finishes, run the same end steps as the routine prompt above. The one-off routine is the backup if the box restarts. Whichever runs second reads status back and stops, so the member is never re-added twice.
    ("per skill" in a saved routine prompt means Part B of this playbook.)
 
 ## 9. Ending a timeout
@@ -165,7 +166,7 @@ Retired sheet: on any command on a sheet my user owns, the column B and G read a
 - @handle is no longer an admin: "[group] @handle took over the log, then stopped being an admin. say take over the sheet to go back to this one (anything they logged is missing unless they share their sheet)." On "take over the sheet": append a row (group_id, handle = my user, status "taken back", started_pt = now), clear the retired note, and keep using this sheet as owner.
 
 ## B5. First command in a group (no sheet in memory)
-Search my user's Google Drive, including Shared with me, for sheets named "Timeout log - ..." (skip names starting "OLD - "). Read only column A of each; use the one whose group_id has this chat ID. If found and readable: save sheet ID/link and ownership to memory, add my user's admin row if missing, continue.
+Search my user's Google Drive, including Shared with me, for sheets named "Timeout log - ..." or the older "Time-Out log - ..." (skip names starting "OLD - "). Read only column A of each; use the one whose group_id has this chat ID. If found and readable: save sheet ID/link and ownership to memory, add my user's admin row if missing, continue.
 If not found, check the X admin list (one fetch). A sheet I can't access is invisible to Drive search, so other admins mean one may already exist; never offer to start a sheet then.
 - Other admins besides my user: "[group] no sheet i can see, but @a, @b are admins and one of them may own it. if it's shared with you, paste its link here (just this chat). if not, say 'have link' to request access. no timeouts until then." A pasted link: open it by ID, check column A has this chat ID, then continue as found. Do not offer to own it. Only if my user later says exactly "no sheet exists, start one" (they checked with the other admins), go to yes below.
 - My user is the only admin: "[group] no sheet for this group yet. want to own it? (you'll control other admins' access to the google sheet)"

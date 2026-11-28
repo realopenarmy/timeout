@@ -10,6 +10,7 @@ How to set up Timeout, give and end timeouts in X group chats, share the private
 - [Take-over](#take-over)
 - [Transfer ownership](#transfer-ownership)
 - [Backups for non-owners](#backups-for-non-owners)
+- [The timeout post](#the-timeout-post)
 - [Closed DMs: yellow and red cards](#closed-dms-yellow-and-red-cards)
 - [Edge cases](#edge-cases)
 - [Feedback](#feedback)
@@ -24,6 +25,7 @@ Timeout gives people timeouts in X group chats where you're an admin. X group ch
 - The group's admins share one sheet, so everyone sees the same history.
 - It never reads group messages, other chats, or unrelated email.
 - It never removes an admin or you, and never edits the group name, description, or settings.
+- Just before a normal timeout removal, it posts the red card in the group with the length of the timeout.
 - Replies start with the group name in brackets, like `[Group A]`.
 
 ## Quick start
@@ -40,7 +42,7 @@ Timeout gives people timeouts in X group chats where you're an admin. X group ch
 
 | Say | What happens |
 |---|---|
-| `timeout @handle for 5 mins` | Logs it, removes them, re-adds them on time. Over 24 hours, it asks you to confirm. |
+| `timeout @handle for 5 mins` | Logs it, posts the red card in the group, removes them, and re-adds them on time. Over 24 hours, it asks you to confirm. |
 | `end timeout @handle` | Re-adds them now and closes the row. Works on any admin's timeout, and on a red card after you've added them back by hand. |
 | `end timeout` | One person out: ends it. Several: lists them and asks which. |
 | `end all` | Ends every open timeout in the group. |
@@ -108,6 +110,18 @@ Take-over is for when the sheet owner has stopped being an admin. If they're sti
 
 If you don't own a group's sheet, your bot copies the full log into a private "Timeout backup - group name" in your Drive after every command. If the owner deletes the main sheet, say `take over the sheet` to rebuild from it. The backup is never shared. Once you become the owner, it stops updating.
 
+## The timeout post
+
+Just before a normal timeout removal, the bot posts the red card in the group with this text in the same message:
+
+```
+🟥 @member, timeout from the admins for 5 mins. You'll be added back after.
+```
+
+The length is whatever you set. It never names which admin issued the timeout, but X shows the post as sent from your account. There's no wait: the card goes out first so the member can see it, then they're removed right away. If the image won't attach, the bot sends the text alone and tells you. If the post fails completely, the removal still goes through and you're told. If the person isn't in the group, there's no post, and the bot tells you.
+
+This is separate from the two-yellows red card, which keeps its own wording and still waits 2 minutes before removal so they can see it.
+
 ## Closed DMs: yellow and red cards
 
 X won't let anyone add a person back if their DMs are closed to you, not even you by hand. So before any removal, the bot checks whether your account can add that person back.
@@ -145,7 +159,7 @@ Red card:
 🟥 @member, red card from the admins after two yellows. You're being removed.
 ```
 
-A card's text never names which admin issued it, but X shows it as sent from your account.
+A card's text never names which admin issued it, but X shows it as sent from your account. A normal timeout also posts the red card, with different text and no 2-minute wait. See [The timeout post](#the-timeout-post).
 
 > **Shared re-add retry.** If a re-add fails anyway, the row is marked needs re-add and only your bot tells you, privately. Every admin's bot retries those rows from its own account at the start of each command in that group, and closes any that work. There are no timers for this, so if no admin uses their bot for a while, the person stays out until someone does or adds them by hand.
 
@@ -163,6 +177,8 @@ Example: a member is timed out, but their DMs closed in the meantime, so the tim
 | Two actions at once | The bot uses its browser for one task at a time, so a second task waits up to 10 minutes. |
 | Bot signed out of X | It hands you its screen to sign in again. |
 | Removal fails partway | The row is closed as not removed and the bot names the failed step. It never retries by guessing. |
+| Timeout card image didn't attach | The text is sent alone and the bot tells you. The removal still goes ahead. |
+| Timeout card didn't post | The removal still goes ahead and the bot tells you privately. |
 
 ### Encrypted chats
 

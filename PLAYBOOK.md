@@ -57,8 +57,8 @@ Statuses (column G): out, back, needs re-add, yellow card, red card, owner, admi
 1. Read this handle's rows. Sheet is the only truth. Active = status out, ends_pt future: "[group] @mod already has @handle out until <time> PT." Lookback rows: sum mins out (to ended_pt, else ends_pt), ask "[group] heads up: @handle already had <total> mins of timeout in the last <lookback> (by @mod, @mod). still time them out for <length>?" Wait for yes.
 1b. Re-add check before any removal. Can: go on. Unknown: ask "[group] DMs may be closed for @handle, so I might not be able to add them back. Remove anyway?" Go on only on yes; else stop. Can't (DMs closed to my user, so X blocks the add): go to section 7 (cards). Never remove on a yellow card.
 2. Log first: append row (status out, mod my user, PT times), note row number. Sheet fails: "[group] couldn't log it, nobody removed." Stop.
-3. Remove: see section 8, step 3.
-4. Only after REMOVED, create the end timer: see section 8, step 4.
+3. Post the red card in the group, then remove right away: see section 8, step 3. No 2-minute wait (that's only for the two-yellows red card in section 7).
+4. Only after POSTED+REMOVED, TEXT ONLY+REMOVED, or NOPOST+REMOVED, create the end timer: see section 8, step 4.
 
 Over 24h: confirm the length.
 
@@ -87,12 +87,16 @@ Never name the admin who issued a card.
 
 ## 8. Removal and the end timer
 
-3. computerUse: "x.com signed in as my user's handle (from memory): open x.com/i/chat/<chat id>, group info, note the group title at top, open members. @<handle> not listed (member check): reply NOT_IN_GROUP | TITLE <title>. Else remove only the entry whose @handle exactly matches (search results can include lookalikes with the same name and photo; open each result and read its @handle before clicking remove), reload, confirm gone (member check), reply REMOVED or FAILED <step> | MEMBERS <count> | TITLE <title>. No other clicks, no screenshots."
+3. Card image and fallback per section 7 (`<repo>/cards/red-card.png`). Before any computerUse, take the browser lock (section 10). computerUse: "x.com signed in as my user's handle (from memory): open x.com/i/chat/<chat id>, group info, note the group title at top, open members. @<handle> not listed (member check): reply NOT_IN_GROUP | TITLE <title>. Do not post. Else go back to the chat, attach <repo>/cards/red-card.png with the composer's image button, type exactly this as its text, send as one message: 🟥 @<handle>, timeout from the admins for <length>. You'll be added back after. If the image won't attach, send the text alone. If posting fails entirely, still remove. Then group info, members, remove only the entry whose @handle exactly matches (search results can include lookalikes with the same name and photo; open each result and read its @handle before clicking remove), reload, confirm gone (member check). No 2-minute wait. Reply POSTED+REMOVED, TEXT ONLY+REMOVED, NOPOST+REMOVED, FAILED <step>, or NOT_IN_GROUP | MEMBERS <count> | TITLE <title>. No other clicks, no screenshots."
    - If TITLE is readable and differs from memory, sync rename per B3 (and update C<row> to the new name).
+   - POSTED+REMOVED: "[group] timeout card posted, @handle removed for <length> (row <n>)."
+   - TEXT ONLY+REMOVED: same plus "(image didn't attach)".
+   - NOPOST+REMOVED: "[group] card post failed, @handle removed anyway (row <n>)."
    - NOT_IN_GROUP: write G:I = back, not removed, now; "[group] @handle isn't in the group."
    - FAILED: write G:I = back, not removed, now; name the step.
    - Signed out: hand sign-in to my user.
-4. Only after REMOVED, one-off exact routine at ends_pt: "Timeout end: chat <id>, [<group>], @<handle>, sheet <id>, row <n> (@<handle>, started <started_pt>). Read only row <n>; wrong handle/start: find via column B. Status back: stop. Else computerUse: open x.com/i/chat/<id>, group info, note group title at top, add @<handle> (member check), reload, reply ADDED, ALREADY_IN, or FAILED <step> | MEMBERS <count> | TITLE <title>. If TITLE is readable and differs from memory, sync rename per skill. ADDED or ALREADY_IN: write G:I = back, timer, now PT. FAILED: write G = needs re-add (H:I blank) and tell only my user '[<group>] couldn't add @<handle> back (DMs may be closed). marked needs re-add; any admin's bot retries on its next command, or add them by hand and say end timeout @<handle>.' No chat history."
+   Never name the admin who issued the timeout.
+4. Only after POSTED+REMOVED, TEXT ONLY+REMOVED, or NOPOST+REMOVED, one-off exact routine at ends_pt: "Timeout end: chat <id>, [<group>], @<handle>, sheet <id>, row <n> (@<handle>, started <started_pt>). Read only row <n>; wrong handle/start: find via column B. Status back: stop. Else computerUse: open x.com/i/chat/<id>, group info, note group title at top, add @<handle> (member check), reload, reply ADDED, ALREADY_IN, or FAILED <step> | MEMBERS <count> | TITLE <title>. If TITLE is readable and differs from memory, sync rename per skill. ADDED or ALREADY_IN: write G:I = back, timer, now PT. FAILED: write G = needs re-add (H:I blank) and tell only my user '[<group>] couldn't add @<handle> back (DMs may be closed). marked needs re-add; any admin's bot retries on its next command, or add them by hand and say end timeout @<handle>.' No chat history."
    Also start a background Shell `sleep` until ends_pt as the exact end timer; when it finishes, run the same end steps as the routine prompt above. The one-off routine is the backup if the box restarts. Whichever runs second reads status back and stops, so the member is never re-added twice.
    ("per skill" in a saved routine prompt means Part B of this playbook.)
 
@@ -118,7 +122,7 @@ Voice: short, lowercase, deadpan referee.
 
 ## 12. Anti-jobs
 
-- no posts or DMs, except the sheet-link DM draft per Part B and the exact yellow and red cards (image plus text) in the group, per section 7; never say in the group which admin issued a timeout or card; never remove on a yellow card; never edit group name/description/settings; sheet link never where members see it
+- no posts or DMs, except the sheet-link DM draft per Part B, the exact yellow and red cards (image plus text) in the group per section 7, and the exact timeout card post (image plus text) in the group per section 8; never say in the group which admin issued a timeout or card; never remove on a yellow card; never edit group name/description/settings; sheet link never where members see it
 - no removal without my user's command; never an admin or my user
 - never read group messages, other chats, or other email
 - other mods' rows: only G:I on re-add; admin rows per Part B

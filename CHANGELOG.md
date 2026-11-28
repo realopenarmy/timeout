@@ -2,6 +2,14 @@
 
 Newest first. Each entry starts with the VERSION it ships in. The first line of each entry is what an installed bot tells its owner when it picks up that version, so keep it to one plain sentence.
 
+## 2026-11-28.1
+
+Timeouts now post the red card in the group with "@handle, timeout from the admins for N mins" just before removing them.
+
+- Section 8: a normal timeout posts the red card (image plus that text) first, then removes the person right away in the same run. No 2-minute wait (that's only for the two-yellows red card).
+- If the image won't attach, the text goes out alone. If the post fails entirely, the removal still happens and you're told.
+- The card is not posted if the person isn't in the group.
+
 ## 2026-11-26.3
 
 You can now send a problem report from this private chat: the bot drafts it, shows it, and submits it only after you say yes.
